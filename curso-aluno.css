@@ -1,0 +1,73 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f9fafb;
+}
+
+.layout {
+  display: flex;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 240px;
+  background: #0f172a;
+  color: white;
+  height: 100vh;
+  padding: 30px 20px;
+}
+
+.sidebar h2 {
+  margin-bottom: 40px;
+}
+
+.sidebar a {
+  display: block;
+  color: #cbd5f5;
+  text-decoration: none;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+/* CONTEÚDO */
+.content {
+  flex: 1;
+  padding: 40px;
+}
+
+.content h1 {
+  margin-bottom: 20px;
+}
+
+/* VIDEO */
+.video-box {
+  background: #e5e7eb;
+  height: 420px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 40px;
+  font-size: 18px;
+  color: #475569;
+}
+
+/* LISTA DE AULAS */
+.lessons {
+  list-style: none;
+  padding: 0;
+  max-width: 600px;
+}
+
+.lessons li {
+  background: white;
+  padding: 18px 24px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  cursor: pointer;
+}
+
+.lessons li:hover {
+  border-left: 4px solid #2563eb;
+}

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Entrar | Action</title>
+  <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+<div class="container">
+
+  <!-- LADO ESQUERDO -->
+  <section class="branding">
+    <h1>Action</h1>
+    <p class="tagline">
+      Acesse sua conta e continue
+      evoluindo suas habilidades.
+    </p>
+
+    <ul class="benefits">
+      <li>🚀 Continue seus cursos</li>
+      <li>📊 Acompanhe seu progresso</li>
+      <li>🎓 Certificados disponíveis</li>
+    </ul>
+  </section>
+
+  <!-- LADO DIREITO -->
+  <section class="form-area">
+    <h2>Entrar na sua conta</h2>
+    <p class="subtitle">Bem-vindo de volta 👋</p>
+
+    <form id="formlogin" method="POST">
+      <label>
+        E-mail
+        <input type="email" name="email" required>
+      </label>
+
+      <label>
+        Senha
+        <input type="password" name="senha" required>
+      </label>
+
+      <button type="submit">Entrar agora</button>
+
+    </form>
+  </section>
+  <script
+  <script>
+  document.getElementById("formlogin").addEventListener("submit", function(e) {
+    e.preventDefault(); // impede envio real
+    window.location.href = "area-aluno.html";
+  });
+</script>
+
+</div>
+</body>
+</html>

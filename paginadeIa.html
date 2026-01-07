@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="pt-BR" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ACTION - Modern Education Platform</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    * {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    
+    @keyframes scaleIn {
+      from {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+    
+    @keyframes slideInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+    
+    .animate-fade-in-up {
+      animation: fadeInUp 0.8s ease-out forwards;
+    }
+    
+    .animate-fade-in {
+      animation: fadeIn 0.6s ease-out forwards;
+    }
+    
+    .animate-scale-in {
+      animation: scaleIn 0.7s ease-out forwards;
+    }
+    
+    .animate-slide-left {
+      animation: slideInLeft 0.6s ease-out forwards;
+    }
+    
+    .delay-100 { animation-delay: 0.1s; }
+    .delay-200 { animation-delay: 0.2s; }
+    .delay-300 { animation-delay: 0.3s; }
+    .delay-400 { animation-delay: 0.4s; }
+    .delay-500 { animation-delay: 0.5s; }
+    .delay-600 { animation-delay: 0.6s; }
+    
+    .gradient-mesh {
+      background: 
+        radial-gradient(ellipse at 20% 20%, rgba(47, 73, 244, 0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 80%, rgba(47, 73, 244, 0.05) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 50%, rgba(47, 73, 244, 0.03) 0%, transparent 70%);
+    }
+    
+    .glass-card {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(47, 73, 244, 0.1);
+    }
+    
+    .hover-lift {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .hover-lift:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(47, 73, 244, 0.12);
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, #2F49F4 0%, #1a35d4 100%);
+      transition: all 0.3s ease;
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(47, 73, 244, 0.3);
+    }
+    
+    .geometric-pattern {
+      background-image: 
+        linear-gradient(rgba(47, 73, 244, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(47, 73, 244, 0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full bg-white text-gray-800 overflow-auto">
+  <div id="app-wrapper" class="w-full min-h-full gradient-mesh geometric-pattern"><!-- Navigation -->
+   <nav class="w-full px-6 py-5 animate-fade-in">
+    <div class="max-w-6xl mx-auto flex items-center justify-between">
+        
+
+
+     <div class="flex items-center gap-2">
+      <div class="w-10 h-10 rounded-lg flex items-center justify-center" id="logo-bg">
+       <svg width="24" height="24" viewbox="0 0 24 24" fill="none" id="logo-icon"><path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /> <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /> <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+       </svg>
+      </div><span class="text-xl font-semibold tracking-tight" id="brand-name">ACTION</span>
+     </div>
+     <div class="hidden md:flex items-center gap-8"><a href="#features" class="text-sm font-medium hover:opacity-70 transition-opacity" id="nav-link-1">Platform</a> <a href="#stats" class="text-sm font-medium hover:opacity-70 transition-opacity" id="nav-link-2">Results</a> <a href="sobrenos.html" class="text-sm font-medium hover:opacity-70 transition-opacity" id="nav-link-3">Sobre</a> <a href="cursos.html" class="text-sm font-medium hover:opacity-70 transition-opacity" id="nav-link-4">Cursos</a> <a href="cadastro.html" class="text-sm font-medium hover:opacity-70 transition-opacity" id="nav-link-4">Cadastre-se</a> <button class="btn-primary text-white px-5 py-2.5 rounded-lg text-sm font-medium"><a href="#" id="nav-cta">Get Started</button></a>
+     </div>
+    </div>
+   </nav><!-- Hero Section -->
+   <section class="w-full px-6 pt-16 pb-24">
+    <div class="max-w-6xl mx-auto">
+     <div class="grid lg:grid-cols-2 gap-16 items-center">
+      <div class="space-y-8">
+       <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card animate-fade-in-up opacity-0"><span class="w-2 h-2 rounded-full animate-pulse" id="badge-dot"></span> <span class="text-xs font-medium tracking-wide uppercase" id="badge-text">Now Available</span>
+       </div>
+       <h1 class="text-5xl lg:text-6xl font-bold leading-tight tracking-tight animate-fade-in-up opacity-0 delay-100" id="hero-title">futuro da Aprendizagem Começa Aqui</h1>
+       <p class="text-lg leading-relaxed max-w-lg animate-fade-in-up opacity-0 delay-200" id="hero-subtitle">Uma plataforma educacional abrangente projetada para o aprendiz moderno. Impulsionado por tecnologia avançada, feito para resultados.</p>
+       <div class="flex flex-wrap gap-4 animate-fade-in-up opacity-0 delay-300"><button class="btn-primary text-white px-8 py-4 rounded-xl text-base font-semibold flex items-center gap-3" id="hero-cta"> <span id="cta-text">Começar</span>
+         <svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7" />
+         </svg></button> <button class="px-8 py-4 rounded-xl text-base font-medium border-2 hover:bg-gray-50 transition-colors flex items-center gap-3" id="hero-secondary">
+         <svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10" /> <polygon points="10 8 16 12 10 16 10 8" fill="currentColor" />
+         </svg> Watch Demo </button>
+       </div>
+
+
+      </div><!-- Hero Visual -->
+      <div class="relative animate-scale-in opacity-0 delay-400">
+       <div class="absolute inset-0 rounded-3xl blur-3xl opacity-20" id="hero-glow"></div>
+       <div class="relative glass-card rounded-3xl p-8 shadow-xl">
+        <div class="aspect-video rounded-2xl overflow-hidden flex items-center justify-center" id="hero-visual-bg">
+         <div class="text-center space-y-4">
+          <div class="w-20 h-20 rounded-2xl mx-auto flex items-center justify-center" id="hero-icon-bg">
+           <svg width="40" height="40" viewbox="0 0 24 24" fill="none" id="hero-icon"><rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2" /> <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+           </svg>
+          </div>
+          <p class="font-medium" id="hero-visual-text">Interactive Learning Dashboard</p>
+         </div>
+        </div><!-- Floating Elements -->
+        <div class="absolute -top-4 -right-4 glass-card rounded-2xl p-4 shadow-lg animate-slide-left opacity-0 delay-500">
+         <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full flex items-center justify-center" id="float-1-bg">
+           <svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /> <polyline points="22 4 12 14.01 9 11.01" />
+           </svg>
+          </div>
+          <div>
+           <p class="text-xs opacity-60">Completion Rate</p>
+           <p class="font-semibold">94%</p>
+          </div>
+         </div>
+        </div>
+        <div class="absolute -bottom-4 -left-4 glass-card rounded-2xl p-4 shadow-lg animate-slide-left opacity-0 delay-600">
+         <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full flex items-center justify-center" id="float-2-bg">
+           <svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <path d="M23 21v-2a4 4 0 0 0-3-3.87" /> <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+           </svg>
+          </div>
+          <div>
+           <p class="text-xs opacity-60">Active Learners</p>
+           <p class="font-semibold">12,847</p>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Features Section -->
+   <section id="features" class="w-full px-6 py-24">
+    <div class="max-w-6xl mx-auto">
+     <div class="text-center mb-16">
+      <p class="text-sm font-semibold tracking-wider uppercase mb-4" id="features-label">Platform Capabilities</p>
+      <h2 class="text-4xl font-bold tracking-tight" id="features-heading">Built for Excellence</h2>
+     </div>
+     <div class="grid md:grid-cols-3 gap-8"><!-- Feature 1 -->
+      <div class="glass-card rounded-2xl p-8 hover-lift">
+       <div class="w-14 h-14 rounded-xl flex items-center justify-center mb-6" id="feature-1-icon-bg">
+        <svg width="28" height="28" viewbox="0 0 24 24" fill="none" id="feature-1-icon"><path d="M12 2L2 7l10 5 10-5-10-5z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /> <path d="M2 17l10 5 10-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /> <path d="M2 12l10 5 10-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+       </div>
+       <h3 class="text-xl font-semibold mb-3" id="feature-1-title">Adaptive Learning</h3>
+       <p class="leading-relaxed" id="feature-1-desc">Personalized curriculum that adapts to each learner's pace, strengths, and areas for improvement.</p>
+      </div><!-- Feature 2 -->
+      <div class="glass-card rounded-2xl p-8 hover-lift">
+       <div class="w-14 h-14 rounded-xl flex items-center justify-center mb-6" id="feature-2-icon-bg">
+        <svg width="28" height="28" viewbox="0 0 24 24" fill="none" id="feature-2-icon"><rect x="2" y="3" width="20" height="14" rx="2" stroke="currentColor" stroke-width="2" /> <line x1="8" y1="21" x2="16" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round" /> <line x1="12" y1="17" x2="12" y2="21" stroke="currentColor" stroke-width="2" />
+        </svg>
+       </div>
+       <h3 class="text-xl font-semibold mb-3" id="feature-2-title">Live Sessions</h3>
+       <p class="leading-relaxed" id="feature-2-desc">Interactive real-time classes with industry experts and collaborative learning environments.</p>
+      </div><!-- Feature 3 -->
+      <div class="glass-card rounded-2xl p-8 hover-lift">
+       <div class="w-14 h-14 rounded-xl flex items-center justify-center mb-6" id="feature-3-icon-bg">
+        <svg width="28" height="28" viewbox="0 0 24 24" fill="none" id="feature-3-icon"><path d="M12 20V10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /> <path d="M18 20V4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /> <path d="M6 20v-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+       </div>
+       <h3 class="text-xl font-semibold mb-3" id="feature-3-title">Progress Analytics</h3>
+       <p class="leading-relaxed" id="feature-3-desc">Comprehensive insights and metrics to track learning outcomes and measure success.</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Stats Section -->
+   <section id="stats" class="w-full px-6 py-24">
+    <div class="max-w-6xl mx-auto">
+     <div class="glass-card rounded-3xl p-12 md:p-16" id="stats-card">
+      <div class="grid md:grid-cols-3 gap-12 text-center">
+       <div>
+        <p class="text-5xl font-bold mb-2" id="stat-1-value">50K+</p>
+        <p class="font-medium" id="stat-1-label">Active Students</p>
+       </div>
+       <div class="md:border-x md:border-gray-200 md:px-12">
+        <p class="text-5xl font-bold mb-2" id="stat-2-value">98%</p>
+        <p class="font-medium" id="stat-2-label">Success Rate</p>
+       </div>
+       <div>
+        <p class="text-5xl font-bold mb-2" id="stat-3-value">200+</p>
+        <p class="font-medium" id="stat-3-label">Expert Instructors</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- CTA Section -->
+   <section class="w-full px-6 py-24">
+    <div class="max-w-4xl mx-auto text-center">
+     <h2 class="text-4xl md:text-5xl font-bold tracking-tight mb-6" id="cta-heading">Ready to Transform Your Learning?</h2>
+     <p class="text-lg mb-10 max-w-2xl mx-auto" id="cta-description">Join thousands of learners who are already advancing their careers with ACTION.</p><button class="btn-primary text-white px-10 py-5 rounded-xl text-lg font-semibold inline-flex items-center gap-3" id="final-cta"> <span id="final-cta-text">Start Learning Today</span>
+      <svg width="24" height="24" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7" />
+      </svg></button>
+    </div>
+   </section><!-- Footer -->
+   <footer class="w-full px-6 py-12 border-t" id="footer-border">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+     <div class="flex items-center gap-2">
+      <div class="w-8 h-8 rounded-lg flex items-center justify-center" id="footer-logo-bg">
+       <svg width="16" height="16" viewbox="0 0 24 24" fill="none" id="footer-logo-icon"><path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" /> <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" /> <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" />
+       </svg>
+      </div><span class="font-semibold" id="footer-brand">ACTION</span>
+     </div>
+     <p class="text-sm" id="footer-copyright">© 2024 ACTION. All rights reserved.</p>
+    </div>
+   </footer>
+  </div>
+  <script>
+    const defaultConfig = {
+      // Colors - ordered by visual prominence
+      background_color: '#ffffff',
+      surface_color: '#f8fafc',
+      text_color: '#374151',
+      primary_color: '#2F49F4',
+      secondary_color: '#1f2937',
+      // Typography
+      font_family: 'Inter',
+      font_size: 16,
+      // Content
+      hero_title: 'O futuro da aprendizagem começa aqui',
+      hero_subtitle: 'Uma plataforma educacional abrangente projetada para o aprendiz moderno. Impulsionada por tecnologia avançada, feita para resultados.',
+      cta_text: 'Começar',
+      feature_1_title: 'Aprendizagem Adaptativa',
+      feature_2_title: 'Aulas Ao Vivo',
+      feature_3_title: 'Análise de Progresso',
+      stat_1_value: '50K+',
+      stat_2_value: '98%',
+      stat_3_value: '200+'
+    };
+
+    let config = { ...defaultConfig };
+
+    function applyColors(cfg) {
+      const bg = cfg.background_color || defaultConfig.background_color;
+      const surface = cfg.surface_color || defaultConfig.surface_color;
+      const text = cfg.text_color || defaultConfig.text_color;
+      const primary = cfg.primary_color || defaultConfig.primary_color;
+      const secondary = cfg.secondary_color || defaultConfig.secondary_color;
+
+      // Background
+      document.body.style.backgroundColor = bg;
+      document.getElementById('app-wrapper').style.backgroundColor = bg;
+
+      // Surface colors
+      document.getElementById('hero-visual-bg').style.backgroundColor = surface;
+      document.getElementById('stats-card').style.backgroundColor = surface;
+
+      // Text colors
+      document.body.style.color = text;
+      document.getElementById('hero-subtitle').style.color = text;
+      document.getElementById('feature-1-desc').style.color = text;
+      document.getElementById('feature-2-desc').style.color = text;
+      document.getElementById('feature-3-desc').style.color = text;
+      document.getElementById('cta-description').style.color = text;
+      document.getElementById('stat-1-label').style.color = text;
+      document.getElementById('stat-2-label').style.color = text;
+      document.getElementById('stat-3-label').style.color = text;
+
+      // Primary color applications
+      document.getElementById('brand-name').style.color = primary;
+      document.getElementById('logo-bg').style.backgroundColor = primary;
+      document.getElementById('logo-icon').style.color = '#ffffff';
+      document.getElementById('badge-dot').style.backgroundColor = primary;
+      document.getElementById('badge-text').style.color = primary;
+      document.getElementById('hero-glow').style.backgroundColor = primary;
+      document.getElementById('hero-icon-bg').style.backgroundColor = primary;
+      document.getElementById('hero-icon').style.color = '#ffffff';
+      document.getElementById('float-1-bg').style.backgroundColor = primary + '15';
+      document.querySelectorAll('#float-1-bg svg').forEach(el => el.style.color = primary);
+      document.getElementById('float-2-bg').style.backgroundColor = primary + '15';
+      document.querySelectorAll('#float-2-bg svg').forEach(el => el.style.color = primary);
+      document.getElementById('features-label').style.color = primary;
+      document.getElementById('feature-1-icon-bg').style.backgroundColor = primary + '15';
+      document.getElementById('feature-1-icon').style.color = primary;
+      document.getElementById('feature-2-icon-bg').style.backgroundColor = primary + '15';
+      document.getElementById('feature-2-icon').style.color = primary;
+      document.getElementById('feature-3-icon-bg').style.backgroundColor = primary + '15';
+      document.getElementById('feature-3-icon').style.color = primary;
+      document.getElementById('stat-1-value').style.color = primary;
+      document.getElementById('stat-2-value').style.color = primary;
+      document.getElementById('stat-3-value').style.color = primary;
+      document.getElementById('footer-logo-bg').style.backgroundColor = primary;
+      document.getElementById('footer-logo-icon').style.color = '#ffffff';
+      document.getElementById('footer-brand').style.color = primary;
+
+      // Secondary color applications
+      document.getElementById('hero-title').style.color = secondary;
+      document.getElementById('features-heading').style.color = secondary;
+      document.getElementById('feature-1-title').style.color = secondary;
+      document.getElementById('feature-2-title').style.color = secondary;
+      document.getElementById('feature-3-title').style.color = secondary;
+      document.getElementById('cta-heading').style.color = secondary;
+      document.getElementById('hero-visual-text').style.color = secondary;
+      document.getElementById('hero-secondary').style.borderColor = secondary;
+      document.getElementById('hero-secondary').style.color = secondary;
+      document.getElementById('footer-border').style.borderColor = secondary + '20';
+      document.getElementById('footer-copyright').style.color = secondary + '80';
+      document.getElementById('nav-link-1').style.color = secondary;
+      document.getElementById('nav-link-2').style.color = secondary;
+      document.getElementById('nav-link-3').style.color = secondary;
+
+      // Button gradients
+      const buttons = document.querySelectorAll('.btn-primary');
+      buttons.forEach(btn => {
+        btn.style.background = `linear-gradient(135deg, ${primary} 0%, ${darkenColor(primary, 20)} 100%)`;
+      });
+    }
+
+    function darkenColor(hex, percent) {
+      const num = parseInt(hex.replace('#', ''), 16);
+      const amt = Math.round(2.55 * percent);
+      const R = Math.max((num >> 16) - amt, 0);
+      const G = Math.max((num >> 8 & 0x00FF) - amt, 0);
+      const B = Math.max((num & 0x0000FF) - amt, 0);
+      return '#' + (0x1000000 + R * 0x10000 + G * 0x100 + B).toString(16).slice(1);
+    }
+
+    function applyTypography(cfg) {
+      const fontFamily = cfg.font_family || defaultConfig.font_family;
+      const fontSize = cfg.font_size || defaultConfig.font_size;
+      const fontStack = `'${fontFamily}', -apple-system, BlinkMacSystemFont, sans-serif`;
+
+      document.body.style.fontFamily = fontStack;
+      
+      // Scale typography
+      document.getElementById('hero-title').style.fontSize = `${fontSize * 3.5}px`;
+      document.getElementById('hero-subtitle').style.fontSize = `${fontSize * 1.125}px`;
+      document.getElementById('features-heading').style.fontSize = `${fontSize * 2.25}px`;
+      document.getElementById('cta-heading').style.fontSize = `${fontSize * 2.5}px`;
+      document.querySelectorAll('.glass-card h3').forEach(el => {
+        el.style.fontSize = `${fontSize * 1.25}px`;
+      });
+      document.querySelectorAll('.glass-card p').forEach(el => {
+        el.style.fontSize = `${fontSize}px`;
+      });
+    }
+
+    function applyContent(cfg) {
+      document.getElementById('hero-title').textContent = cfg.hero_title || defaultConfig.hero_title;
+      document.getElementById('hero-subtitle').textContent = cfg.hero_subtitle || defaultConfig.hero_subtitle;
+      document.getElementById('cta-text').textContent = cfg.cta_text || defaultConfig.cta_text;
+      document.getElementById('nav-cta').textContent = cfg.cta_text || defaultConfig.cta_text;
+      document.getElementById('final-cta-text').textContent = cfg.cta_text || defaultConfig.cta_text;
+      document.getElementById('feature-1-title').textContent = cfg.feature_1_title || defaultConfig.feature_1_title;
+      document.getElementById('feature-2-title').textContent = cfg.feature_2_title || defaultConfig.feature_2_title;
+      document.getElementById('feature-3-title').textContent = cfg.feature_3_title || defaultConfig.feature_3_title;
+      document.getElementById('stat-1-value').textContent = cfg.stat_1_value || defaultConfig.stat_1_value;
+      document.getElementById('stat-2-value').textContent = cfg.stat_2_value || defaultConfig.stat_2_value;
+      document.getElementById('stat-3-value').textContent = cfg.stat_3_value || defaultConfig.stat_3_value;
+    }
+
+    async function onConfigChange(cfg) {
+      config = { ...defaultConfig, ...cfg };
+      applyColors(config);
+      applyTypography(config);
+      applyContent(config);
+    }
+
+    function mapToCapabilities(cfg) {
+      return {
+        recolorables: [
+          {
+            get: () => cfg.background_color || defaultConfig.background_color,
+            set: (value) => { cfg.background_color = value; window.elementSdk.setConfig({ background_color: value }); }
+          },
+          {
+            get: () => cfg.surface_color || defaultConfig.surface_color,
+            set: (value) => { cfg.surface_color = value; window.elementSdk.setConfig({ surface_color: value }); }
+          },
+          {
+            get: () => cfg.text_color || defaultConfig.text_color,
+            set: (value) => { cfg.text_color = value; window.elementSdk.setConfig({ text_color: value }); }
+          },
+          {
+            get: () => cfg.primary_color || defaultConfig.primary_color,
+            set: (value) => { cfg.primary_color = value; window.elementSdk.setConfig({ primary_color: value }); }
+          },
+          {
+            get: () => cfg.secondary_color || defaultConfig.secondary_color,
+            set: (value) => { cfg.secondary_color = value; window.elementSdk.setConfig({ secondary_color: value }); }
+          }
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => cfg.font_family || defaultConfig.font_family,
+          set: (value) => { cfg.font_family = value; window.elementSdk.setConfig({ font_family: value }); }
+        },
+        fontSizeable: {
+          get: () => cfg.font_size || defaultConfig.font_size,
+          set: (value) => { cfg.font_size = value; window.elementSdk.setConfig({ font_size: value }); }
+        }
+      };
+    }
+
+    function mapToEditPanelValues(cfg) {
+      return new Map([
+        ['hero_title', cfg.hero_title || defaultConfig.hero_title],
+        ['hero_subtitle', cfg.hero_subtitle || defaultConfig.hero_subtitle],
+        ['cta_text', cfg.cta_text || defaultConfig.cta_text],
+        ['feature_1_title', cfg.feature_1_title || defaultConfig.feature_1_title],
+        ['feature_2_title', cfg.feature_2_title || defaultConfig.feature_2_title],
+        ['feature_3_title', cfg.feature_3_title || defaultConfig.feature_3_title],
+        ['stat_1_value', cfg.stat_1_value || defaultConfig.stat_1_value],
+        ['stat_2_value', cfg.stat_2_value || defaultConfig.stat_2_value],
+        ['stat_3_value', cfg.stat_3_value || defaultConfig.stat_3_value]
+      ]);
+    }
+
+    // Initialize
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+
+    // Initial render
+    onConfigChange(config);
+
+    // Smooth scroll for navigation
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9b87bff022977b53',t:'MTc2NzQ5ODM5Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

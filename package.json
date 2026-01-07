@@ -1,0 +1,6 @@
+<script>
+  document.getElementById("formlogin").addEventListener("submit", function(e) {
+    e.preventDefault(); // impede envio real
+    window.location.href = "area-aluno.html";
+  });
+</script>

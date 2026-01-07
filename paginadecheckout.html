@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout Futurista</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="paginadeIa.html">
+  <style>
+    :root {
+      --primary:#6c5ce7; --secondary:#00cec9; --dark:#0f1222; --gray:#b2bec3; --success:#00b894;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;font-family:'Inter',sans-serif;
+      background:linear-gradient(135deg,#0f1222,#1b1f3b);
+      color:#fff;display:flex;align-items:center;justify-content:center;min-height:100vh
+    }
+    .checkout{
+      width:100%;max-width:1100px;background:rgba(255,255,255,.05);
+      backdrop-filter:blur(20px);border-radius:24px;display:grid;
+      grid-template-columns:1.2fr 1fr;overflow:hidden;box-shadow:0 40px 120px rgba(0,0,0,.6)
+    }
+    .left,.right{padding:48px}
+    h1{margin:0 0 8px;font-size:28px}
+    .subtitle{color:var(--gray);margin-bottom:32px}
+    .field{margin-bottom:18px}
+    .field label{font-size:13px;color:var(--gray);display:block;margin-bottom:6px}
+    .field input{
+      width:100%;padding:14px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.1);
+      background:rgba(255,255,255,.08);color:#fff;font-size:14px;outline:none
+    }
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .payment-methods{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px}
+    .method{
+      padding:14px;border-radius:14px;border:1px solid rgba(255,255,255,.1);
+      text-align:center;cursor:pointer;transition:.3s
+    }
+    .method.active{border-color:var(--secondary);background:rgba(0,206,201,.15)}
+    .pay-button{
+      margin-top:32px;width:100%;padding:18px;border-radius:16px;border:none;
+      background:linear-gradient(135deg,var(--primary),var(--secondary));
+      color:#fff;font-size:16px;font-weight:600;cursor:pointer
+    }
+    .right{background:rgba(0,0,0,.35);display:flex;flex-direction:column}
+    .price-line{display:flex;justify-content:space-between;margin-bottom:12px}
+    .total{font-size:22px;font-weight:700;color:var(--success)}
+    .secure{font-size:12px;color:var(--gray);text-align:center;margin-top:24px}
+
+    /* PIX */
+    .pix-box{
+      display:none;margin-top:24px;padding:20px;border-radius:16px;
+      background:rgba(0,0,0,.4);text-align:center
+    }
+    .pix-key{
+      margin-top:12px;padding:12px;border-radius:12px;
+      background:rgba(255,255,255,.08);font-size:14px;word-break:break-all
+    }
+
+    @media(max-width:900px){
+      .checkout{grid-template-columns:1fr}
+      .right{order:-1}
+      .left,.right{padding:28px}
+    }
+  </style>
+</head>
+<body>
+
+<div class="checkout">
+  <div class="left">
+    <h1>Finalizar compra</h1>
+    <p class="subtitle">Checkout inteligente e ultra seguro</p>
+
+    <div class="field"><label>Nome</label><input placeholder="Seu nome"></div>
+    <div class="field"><label>E-mail</label><input placeholder="email@email.com"></div>
+
+    <div class="row">
+      <div class="field"><label>CPF</label><input></div>
+      <div class="field"><label>Telefone</label><input></div>
+    </div>
+
+    <h1 style="margin-top:40px">Pagamento</h1>
+
+    <div class="payment-methods">
+      <div class="method active" onclick="selectMethod('card',this)">Cartão</div>
+      <div class="method" onclick="selectMethod('pix',this)">Pix</div>
+      <div class="method" onclick="selectMethod('boleto',this)">Boleto</div>
+    </div>
+
+    <!-- CARTÃO -->
+    <div id="card">
+      <div class="field"><label>Número do cartão</label><input></div>
+      <div class="row">
+        <div class="field"><label>Validade</label><input></div>
+        <div class="field"><label>CVV</label><input></div>
+      </div>
+    </div>
+
+    <!-- PIX -->
+    <div id="pix" class="pix-box">
+      <strong>Pagamento via Pix</strong>
+      <p style="font-size:13px;color:var(--gray)">Use a chave abaixo para pagar</p>
+      <div class="pix-key" id="pixKey">SUA-CHAVE-PIX-AQUI</div>
+    </div>
+
+    <!-- BOLETO -->
+    <div id="boleto" class="pix-box">
+      <strong>Boleto Bancário</strong>
+      <p style="font-size:13px;color:var(--gray)">Copie o código ou gere o boleto</p>
+      <div class="pix-key" id="boletoCode">34191.79001 01043.510047 91020.150008 8 12340000019700</div>
+      <button class="pay-button" style="margin-top:16px" onclick="alert('Boleto gerado com sucesso!')">Gerar Boleto</button>
+    </div>
+    </div>
+
+    <button class="pay-button">Confirmar pagamento</button>
+  </div>
+
+  <div class="right">
+    <h2>Produto Premium</h2>
+    <p style="color:var(--gray)">Acesso vitalício + bônus</p>
+
+    <div style="margin-top:auto">
+      <div class="price-line"><span>Subtotal</span><span>R$ 49,60</span></div>
+      <div class="price-line"><span>Taxas</span><span>R$ 0,00</span></div>
+      <div class="price-line total"><span>Total</span><span>R$ 49,60</span></div>
+      <p class="secure">🔒 Ambiente seguro • Pix • Cartão • Boleto</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  function selectMethod(method, el){
+    document.querySelectorAll('.method').forEach(m=>m.classList.remove('active'));
+    el.classList.add('active');
+
+    document.getElementById('card').style.display = method==='card' ? 'block':'none';
+    document.getElementById('pix').style.display = method==='pix' ? 'block':'none';
+    document.getElementById('boleto').style.display = method==='boleto' ? 'block':'none';
+  }
+
+  // 🔧 ALTERE SUA CHAVE PIX AQUI
+  document.getElementById('pixKey').innerText = 'chave-pix-aleatoria@pix.com';
+</script>
+
+</body>
+</html>
